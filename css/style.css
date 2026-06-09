@@ -1,0 +1,411 @@
+/* ==========================================================================
+   ORIGINAL NEO-BRUTALIST SYSTEM VARIABLES
+   ========================================================================== */
+:root {
+    --bg-color: #faf9f5;        /* Clean off-white sketch paper */
+    --accent-color: #C0392B;    /* Deep Crimson Red */
+    --dark-color: #111111;      /* Heavy structural black ink */
+    --white: #ffffff;
+    --map-bg: #d0e1f9;          /* Original classic light blue canvas background */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--dark-color);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 700;
+    padding-bottom: 10rem;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+/* ==========================================================================
+   CORE INTERACTIVE UI & PRELOADER
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--accent-color);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.loader-box {
+    background: var(--white);
+    color: var(--dark-color);
+    padding: 2rem 3rem;
+    border: 4px solid var(--dark-color);
+    box-shadow: 8px 8px 0 var(--dark-color);
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   NEO-BRUTALIST NAVIGATION (SMOOTH ANIMATION ADDED)
+   ========================================================================== */
+nav {
+    position: fixed; 
+    top: 24px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 92%;
+    max-width: 1100px;
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999; 
+    transition: transform 0.45s ease-in-out; /* SMOOTHED */
+}
+
+nav.nav-hidden {
+    transform: translateY(-150px); 
+}
+
+nav .logo {
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 0.4rem 1rem;
+    font-size: 1.6rem;
+}
+
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+nav ul a {
+    color: var(--dark-color);
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-bottom: 3px solid transparent;
+}
+
+nav ul a:hover {
+    color: var(--accent-color);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+section {
+    margin-top: 10rem;
+}
+
+.hero-section {
+    padding-top: 120px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-badge {
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 0.4rem 1.2rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+}
+
+.hero-section h1 {
+    font-size: 5rem;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    color: var(--dark-color);
+}
+
+.hero-tagline {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin-bottom: 3rem;
+}
+
+.brutal-btn {
+    display: inline-block;
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 1.2rem 2.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    transition: all 0.1s ease;
+}
+
+.brutal-btn:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 12px 12px 0 var(--dark-color);
+}
+
+/* ==========================================================================
+   BRUTAL BLOCKS & TITLES
+   ========================================================================== */
+.brutal-block {
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    padding: 3rem;
+    position: relative;
+}
+
+.block-tag, .section-title-tag {
+    display: inline-block;
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 0.5rem 1.5rem;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.section-title-tag {
+    font-size: 2rem;
+}
+
+/* ==========================================================================
+   JOURNEY MAP DASHBOARD
+   ========================================================================== */
+.map-dashboard {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+}
+
+.map-canvas {
+    background: var(--map-bg);
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.landmass {
+    position: absolute;
+    background: #b8d5cd;
+    border: 3px solid var(--dark-color);
+    border-radius: 50%;
+}
+.island-alpha { width: 45%; height: 40%; top: 35%; left: 8%; border-radius: 40% 60% 60% 40% / 50% 30% 70% 50%; }
+.island-beta { width: 38%; height: 45%; top: 10%; right: 8%; border-radius: 60% 40% 50% 50% / 40% 60% 40% 60%; }
+
+.map-path-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+.interactive-pin {
+    position: absolute;
+    z-index: 10;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.pin-head {
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.interactive-pin:hover .pin-head {
+    transform: scale(1.4);
+}
+
+.pin-radar-ring {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: radarPulse 2.5s infinite linear;
+}
+
+@keyframes radarPulse {
+    0% { transform: scale(0.2); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.map-log-panel {
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    align-self: flex-start;
+}
+
+.placeholder-text {
+    color: #555;
+}
+
+.log-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.log-date {
+    background: var(--accent-color);
+    color: var(--white);
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   GRIDS & VAULTS (PROJECTS / SKILLS)
+   ========================================================================== */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.skill-tag {
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    box-shadow: 4px 4px 0 var(--dark-color);
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.skill-tag:hover {
+    background: var(--accent-color);
+    color: var(--white);
+}
+
+.projects-vault {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.5rem;
+}
+
+.project-card {
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    box-shadow: 6px 6px 0 var(--dark-color);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.15s ease;
+}
+
+.project-card:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 12px 12px 0 var(--dark-color);
+}
+
+.project-card h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-meta {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+.project-tech-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.tech-mini-tag {
+    background: #eee;
+    border: 2px solid var(--dark-color);
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.project-link {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-decoration: underline;
+    align-self: flex-start;
+}
+
+/* RESPONSIVE LAYOUT MATRIX */
+@media (max-width: 768px) {
+    .hero-section h1 { font-size: 3.5rem; }
+    .map-dashboard { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+}
