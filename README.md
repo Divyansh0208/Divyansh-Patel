@@ -259,4 +259,4 @@ Changing these four values re-themes the entire site instantly.
 
 ---
 
-*Built by Divyansh — still cooking. 🔥*
+*Built by Divyansh — still cooking.  🔥*
